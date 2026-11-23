@@ -30,7 +30,13 @@ const STYLES: &[(&str, &str)] = &[
 ];
 
 pub(super) fn hash(bytes: impl AsRef<[u8]>) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    format!(
+        "{}",
+        (Sha256::digest(bytes))
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect::<String>()
+    )
 }
 
 fn json_hash(value: &impl Serialize) -> String {
