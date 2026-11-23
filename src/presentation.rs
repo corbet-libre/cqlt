@@ -20,13 +20,10 @@ pub const RULES: &[(&str, Severity)] = &[
 ];
 
 fn digest(value: &impl Serialize) -> String {
-    format!(
-        "{}",
-        (Sha256::digest(serde_json::to_vec(value).expect("serializable model")))
-            .iter()
-            .map(|byte| format!("{byte:02x}"))
-            .collect::<String>()
-    )
+    (Sha256::digest(serde_json::to_vec(value).expect("serializable model")))
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect::<String>()
 }
 
 fn check(subject: &str, rule: &str, status: Status, evidence: String, remedy: &str) -> Check {
